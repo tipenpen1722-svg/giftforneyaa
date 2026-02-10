@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine Web 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: repeating-linear-gradient(
+    45deg,
+    #f8b5c6,
+    #f8b5c6 20px,
+    #ffd6e0 20px,
+    #ffd6e0 40px
+  );
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1, h2 {
+  color: #d94f70;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #444;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+button {
+  background: #d94f70;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  margin: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.hidden { display: none; }
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.photos img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+iframe {
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 18px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+button:hover {
+  transform: scale(1.05);
+  transition: 0.2s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h1>Will you be my Valentine? 💗</h1>
+  <button onclick="nextPage(2)">Yes</button>
+  <button onclick="nextPage(2)">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h2>Happy Valentine 💌</h2>
+  <input id="name" value="Neyaaaa" placeholder="Lover's Name">
+  <textarea id="message">happy valentine's my love i'm really grateful to have you as my valentine this year, i hope i can continue celebrating valentine with you for many more years💖</textarea>
+  <div class="photos">
+    <img src="https://i.imgur.com/2vG605k.jpg" alt="Valentine">
+  </div>
+  <button onclick="nextPage(3)">Next →</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+  <h2>♪ A Song Just For You</h2>
+  <input id="spotify" value="https://open.spotify.com/track/0tgVpDi06FyKpA1z0VMD4v?si=uDSLte_UTbWlPS6zPCmeEg" placeholder="Paste Spotify share link">
+  <iframe
+    id="spotifyEmbed"
+    width="100%"
+    height="80"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    src="https://open.spotify.com/embed/track/0tgVpDi06FyKpA1z0VMD4v?autoplay=1">
+  </iframe>
+  <button onclick="nextPage(4)">Next →</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="page4">
+  <h2>💌 Your Long Message</h2>
+  <textarea id="longText">dear my love, i've been thinking a lot about how to say this without making it sound too perfect, because what we have isn't perfect and that's exactly why it means so much to me. loving you hasn't always been easy, but it has always felt real. you're not just someone i care about, you're someone who changed the way i see love, patience, and effort.
+i lovee you because you stay. even on days when things feel heavy, confusing, or exhausting, you still try. you still listen. you still choose us. that matters more to me than you probably realize. with you, i don't feel like i have to hide the messy parts of myself. i can be honest, unsure, quiet, and still feel accepted.
+some of my favorite memories with you aren't the big moments. they're the late talks, the random laughs, the silence that doesn't feel awkward, the moments where everything feels calm just because you're there. those are the things i hold onto. those are the moments that remind me why i love you. there are things about you i'll never forget how you comfort me when my mind is too loud, how your presence alone can make a bad day feel lighter, how loving you feels safe. not perfect, not dramatic, just qenuine. and honestly,that's all i've ever wanted.
+today isn't just about valentine's day. it's about us. about how far we've come, how much we've learned, and how we keep choosing each other even when it's hard. i want more days with you.1
+more conversations, more growth, more memories we'll look back on and smile at. i want to keep building something real with you, step by step.
+thank you for loving me the way you do. thank you for being patient, for trying, for staying. i know i'm not always easy to love, but i'm grateful it's you beside me. if love is a choice, then i want you to know this i choose you. today, and every day after.
+happy valentine's day honeyy. 💖</textarea>
+  <p id="previewLongText">I hopee u likee this^^💖</p>
+  <button onclick="nextPage(5)">Next →</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="card hidden" id="page5">
+  <h2>💖 The End</h2>
+  <p>Thank you for being part of this Valentine’s Day surprise!</p>
+  <button onclick="nextPage(1)">Start Over</button>
+</div>
+
+<script>
+function nextPage(n) {
+  document.querySelectorAll(".card").forEach(c => c.classList.add("hidden"));
+  document.getElementById("page" + n).classList.remove("hidden");
+
+  if (n === 4) updateLongText();
+}
+
+function updateLongText() {
+  document.getElementById("previewLongText").innerText =
+    document.getElementById("longText").value;
+}
+
+/* Spotify pre-fill */
+const spotifyInput = document.getElementById("spotify");
+const spotifyEmbed = document.getElementById("spotifyEmbed");
+
+spotifyInput.addEventListener("input", () => {
+  const link = spotifyInput.value.trim();
+  if (link.includes("track/")) {
+    spotifyEmbed.src =
+      "https://open.spotify.com/embed/track/" + link.split("track/")[1].split("?")[0] + "?autoplay=1";
+  }
+});
+
+/* Lope jatuh */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+  heart.style.fontSize = (14 + Math.random() * 10) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
